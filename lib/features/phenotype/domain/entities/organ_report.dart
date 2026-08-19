@@ -1,0 +1,68 @@
+import 'package:equatable/equatable.dart';
+
+import 'condition_score.dart';
+import 'insight_marker.dart';
+import 'marker_chip.dart';
+import 'organ.dart';
+import 'recommendation.dart';
+import 'risk_item.dart';
+import 'trend_series.dart';
+
+/// Which colour set the screen should paint itself with. The mapping to actual
+/// colours happens in the presentation layer, domain stays UI free.
+enum ReportMood { critical, healthy, watch }
+
+/// Everything the phenotype screen needs for one organ, in one object.
+class OrganReport extends Equatable {
+  const OrganReport({
+    required this.organ,
+    required this.overviewTitle,
+    required this.heroImagePath,
+    required this.mood,
+    required this.markers,
+    required this.score,
+    required this.recommendation,
+    required this.strengths,
+    required this.weaknesses,
+    required this.riskTitle,
+    required this.risks,
+    this.trend,
+  });
+
+  final OrganKind organ;
+
+  /// "Heart Conditions Overview"
+  final String overviewTitle;
+  final String heroImagePath;
+  final ReportMood mood;
+
+  final List<InsightMarker> markers;
+  final ConditionScore score;
+  final Recommendation recommendation;
+
+  final List<MarkerChip> strengths;
+  final List<MarkerChip> weaknesses;
+
+  /// "Chronic Heart Disease Risk Assessment"
+  final String riskTitle;
+  final List<RiskItem> risks;
+
+  /// Only some reports carry a chart.
+  final TrendSeries? trend;
+
+  @override
+  List<Object?> get props => [
+    organ,
+    overviewTitle,
+    heroImagePath,
+    mood,
+    markers,
+    score,
+    recommendation,
+    strengths,
+    weaknesses,
+    riskTitle,
+    risks,
+    trend,
+  ];
+}
