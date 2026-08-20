@@ -1,0 +1,47 @@
+{
+  "biomarkers": [
+    {
+      "id": "mentzer",
+      "name": "Mentzer",
+      "value": 36.7,
+      "unit": "mcg/dl",
+      "status": "optimal",
+      "statusLabel": "Moderate",
+      "dialMin": 0,
+      "dialMax": 50,
+      "bands": [
+        { "label": "VERY LOW", "range": "< 4.46 mcg/dL", "tone": "critical" },
+        { "label": "OPTIMAL", "range": "< 6.46 mcg/dL", "tone": "good" },
+        { "label": "LOW", "range": "< 8.46 mcg/dL", "tone": "warn" },
+        { "label": "HIGH", "range": "88.46 -9.2 mcg/dL", "tone": "goodAlt" },
+        { "label": "MODERATE", "range": "4.46 mcg/dL", "tone": "caution" },
+        { "label": "VERY HIGH", "range": "<10.46 -22.0  mg/dL", "tone": "goodStrong" }
+      ],
+      "dialStops": [
+        { "label": "VERY LOW", "tone": "critical" },
+        { "label": "LOW", "tone": "warn" },
+        { "label": "MODERATE", "tone": "caution" },
+        { "label": "OPTIMAL", "tone": "good" },
+        { "label": "HIGH", "tone": "goodAlt" },
+        { "label": "VERY HIGH", "tone": "goodStrong" }
+      ],
+      "impactHeading": "Parameters that are generally impacted by LDL Cholesterol:",
+      "impacts": [
+        {
+          "title": "Diet (saturated fat, sugar intake)",
+          "detail": "Limit saturated fats and sugars to keep arteries clear and cholesterol in check."
+        },
+        {
+          "title": "Physical activity levels",
+          "detail": "Regular exercise strengthens the heart and improves circulation."
+        },
+        {
+          "title": "Body weight and waist circumference",
+          "detail": "Maintaining a healthy weight reduces strain on the heart and lowers risk factors."
+        }
+      ],
+      "aboutTitle": "ABOUT LDL CHOLESTEROL",
+      "about": "LDL Cholesterol, often referred to as \"bad cholesterol\", plays a key role in heart health. Elevated LDL levels can lead to the buildup of plaque in arteries, increasing the risk of heart disease and stroke. Key functions and impacts of LDL cholesterol in the body include the transport of fat molecules, the repair of cell membranes and the production of hormones such as cortisol."
+    }
+  ]
+}
