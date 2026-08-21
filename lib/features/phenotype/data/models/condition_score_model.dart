@@ -6,6 +6,7 @@ class ConditionScoreModel extends ConditionScore {
     required super.percent,
     required super.threshold,
     required super.ticks,
+    super.dialMax,
   });
 
   factory ConditionScoreModel.fromJson(Map<String, dynamic> json) {
@@ -16,6 +17,7 @@ class ConditionScoreModel extends ConditionScore {
       ticks: (json['ticks'] as List<dynamic>)
           .map((e) => (e as num).toInt())
           .toList(growable: false),
+      dialMax: (json['dialMax'] as num?)?.toDouble() ?? 80,
     );
   }
 }
