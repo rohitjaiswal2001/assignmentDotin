@@ -18,6 +18,7 @@ class OrganReport extends Equatable {
     required this.organ,
     required this.overviewTitle,
     required this.heroImagePath,
+    required this.heroScale,
     required this.mood,
     required this.markers,
     required this.score,
@@ -34,6 +35,12 @@ class OrganReport extends Equatable {
   /// "Heart Conditions Overview"
   final String overviewTitle;
   final String heroImagePath;
+
+  /// Height of the hero art as a fraction of the stage. Only the heart has a
+  /// proper 3D render in the export, the rest reuse their (much smaller) menu
+  /// icon so they get drawn smaller on purpose.
+  final double heroScale;
+
   final ReportMood mood;
 
   final List<InsightMarker> markers;
@@ -55,6 +62,7 @@ class OrganReport extends Equatable {
     organ,
     overviewTitle,
     heroImagePath,
+    heroScale,
     mood,
     markers,
     score,

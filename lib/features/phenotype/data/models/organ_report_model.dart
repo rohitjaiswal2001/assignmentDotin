@@ -12,6 +12,7 @@ class OrganReportModel extends OrganReport {
     required super.organ,
     required super.overviewTitle,
     required super.heroImagePath,
+    required super.heroScale,
     required super.mood,
     required super.markers,
     required super.score,
@@ -37,6 +38,7 @@ class OrganReportModel extends OrganReport {
       organ: organKindFrom(json['organ'] as String),
       overviewTitle: json['overviewTitle'] as String,
       heroImagePath: json['heroImage'] as String,
+      heroScale: (json['heroScale'] as num?)?.toDouble() ?? 0.9,
       mood: ReportMood.values.firstWhere(
         (m) => m.name == json['mood'],
         orElse: () => ReportMood.watch,

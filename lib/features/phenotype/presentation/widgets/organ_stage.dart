@@ -15,6 +15,7 @@ class OrganStage extends StatelessWidget {
     required this.markers,
     required this.heroTag,
     required this.onMarkerTap,
+    this.heroScale = 0.96,
     this.height = 330,
     super.key,
   });
@@ -23,6 +24,9 @@ class OrganStage extends StatelessWidget {
   final List<InsightMarker> markers;
   final String heroTag;
   final ValueChanged<InsightMarker> onMarkerTap;
+
+  /// Hero art height as a fraction of the organ box.
+  final double heroScale;
   final double height;
 
   @override
@@ -79,7 +83,7 @@ class OrganStage extends StatelessWidget {
                       tag: heroTag,
                       child: Image.asset(
                         imagePath,
-                        height: organBox * 0.96,
+                        height: organBox * heroScale,
                         fit: BoxFit.contain,
                         filterQuality: FilterQuality.high,
                       ),
