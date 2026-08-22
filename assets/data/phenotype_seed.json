@@ -174,12 +174,13 @@
           "level": "high"
         }
       ],
-      "trend": null
+      "trend": null,
+      "heroScale": 0.96
     },
     {
       "organ": "lungs",
       "overviewTitle": "Lungs Conditions Overview",
-      "heroImage": "assets/images/organs/heart.png",
+      "heroImage": "assets/images/icons/lungs.png",
       "mood": "watch",
       "markers": [
         {
@@ -320,12 +321,13 @@
           "level": "high"
         }
       ],
-      "trend": null
+      "trend": null,
+      "heroScale": 0.46
     },
     {
       "organ": "kidneys",
       "overviewTitle": "Kidney Conditions Overview",
-      "heroImage": "assets/images/organs/heart.png",
+      "heroImage": "assets/images/icons/kidneys.png",
       "mood": "healthy",
       "markers": [
         {
@@ -439,12 +441,13 @@
           "level": "low"
         }
       ],
-      "trend": null
+      "trend": null,
+      "heroScale": 0.46
     },
     {
       "organ": "brain",
       "overviewTitle": "Health Conditions Overview",
-      "heroImage": "assets/images/organs/body_front.png",
+      "heroImage": "assets/images/icons/brain.png",
       "mood": "healthy",
       "markers": [
         {
@@ -692,7 +695,8 @@
             "y": 52
           }
         ]
-      }
+      },
+      "heroScale": 0.46
     }
   ]
 }

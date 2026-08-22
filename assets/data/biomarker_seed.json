@@ -8,22 +8,64 @@
       "status": "optimal",
       "statusLabel": "Moderate",
       "dialMin": 0,
-      "dialMax": 50,
+      "dialMax": 80,
       "bands": [
-        { "label": "VERY LOW", "range": "< 4.46 mcg/dL", "tone": "critical" },
-        { "label": "OPTIMAL", "range": "< 6.46 mcg/dL", "tone": "good" },
-        { "label": "LOW", "range": "< 8.46 mcg/dL", "tone": "warn" },
-        { "label": "HIGH", "range": "88.46 -9.2 mcg/dL", "tone": "goodAlt" },
-        { "label": "MODERATE", "range": "4.46 mcg/dL", "tone": "caution" },
-        { "label": "VERY HIGH", "range": "<10.46 -22.0  mg/dL", "tone": "goodStrong" }
+        {
+          "label": "VERY LOW",
+          "range": "< 4.46 mcg/dL",
+          "tone": "critical"
+        },
+        {
+          "label": "OPTIMAL",
+          "range": "< 6.46 mcg/dL",
+          "tone": "good"
+        },
+        {
+          "label": "LOW",
+          "range": "< 8.46 mcg/dL",
+          "tone": "warn"
+        },
+        {
+          "label": "HIGH",
+          "range": "88.46 -9.2 mcg/dL",
+          "tone": "goodAlt"
+        },
+        {
+          "label": "MODERATE",
+          "range": "4.46 mcg/dL",
+          "tone": "caution"
+        },
+        {
+          "label": "VERY HIGH",
+          "range": "<10.46 -22.0  mg/dL",
+          "tone": "goodStrong"
+        }
       ],
       "dialStops": [
-        { "label": "VERY LOW", "tone": "critical" },
-        { "label": "LOW", "tone": "warn" },
-        { "label": "MODERATE", "tone": "caution" },
-        { "label": "OPTIMAL", "tone": "good" },
-        { "label": "HIGH", "tone": "goodAlt" },
-        { "label": "VERY HIGH", "tone": "goodStrong" }
+        {
+          "label": "VERY LOW",
+          "tone": "critical"
+        },
+        {
+          "label": "LOW",
+          "tone": "warn"
+        },
+        {
+          "label": "MODERATE",
+          "tone": "caution"
+        },
+        {
+          "label": "OPTIMAL",
+          "tone": "good"
+        },
+        {
+          "label": "HIGH",
+          "tone": "goodAlt"
+        },
+        {
+          "label": "VERY HIGH",
+          "tone": "goodStrong"
+        }
       ],
       "impactHeading": "Parameters that are generally impacted by LDL Cholesterol:",
       "impacts": [
