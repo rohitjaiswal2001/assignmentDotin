@@ -51,3 +51,6 @@ app.*.map.json
 
 # design source files (figma export, pdfs) - kept out of the repo, too heavy
 /design/
+
+# build output is a symlink to a local scratch dir on this machine
+/build
