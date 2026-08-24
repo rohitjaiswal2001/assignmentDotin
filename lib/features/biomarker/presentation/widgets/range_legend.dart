@@ -23,7 +23,9 @@ class RangeLegend extends StatelessWidget {
       children: [
         Expanded(child: _Column(items: left, startIndex: 0)),
         const SizedBox(width: 12),
-        Expanded(child: _Column(items: right, startIndex: half)),
+        Expanded(
+          child: _Column(items: right, startIndex: half),
+        ),
       ],
     );
   }
@@ -67,18 +69,14 @@ class _Row extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          width: 22,
-          height: 22,
+          width: 27,
+          height: 27,
           margin: const EdgeInsets.only(top: 2),
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(8),
             boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: 0.4),
-                blurRadius: 10,
-                spreadRadius: -3,
-              ),
+              BoxShadow(color: color.withValues(alpha: 0.55), blurRadius: 16),
             ],
           ),
         ),
@@ -89,14 +87,18 @@ class _Row extends StatelessWidget {
             children: [
               Text(
                 band.range,
-                style: AppTextStyles.bodyStrong.copyWith(fontSize: 13.5),
+                style: AppTextStyles.dialLabel.copyWith(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-              const SizedBox(height: 1),
+              const SizedBox(height: 3),
               Text(
                 band.label,
-                style: AppTextStyles.caption.copyWith(
-                  fontSize: 10,
-                  letterSpacing: 0.6,
+                style: AppTextStyles.dialLabel.copyWith(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w400,
+                  color: const Color(0xFFCFD2D6),
                 ),
               ),
             ],

@@ -157,11 +157,7 @@ class _TrendPainter extends CustomPainter {
       if (i / (pts.length - 1) > progress) break;
       if (i % 3 != 0) continue;
       final o = toPixel(pts[i]);
-      canvas.drawCircle(
-        o,
-        2.2,
-        Paint()..color = i.isEven ? _line : _lineWarm,
-      );
+      canvas.drawCircle(o, 2.2, Paint()..color = i.isEven ? _line : _lineWarm);
     }
   }
 

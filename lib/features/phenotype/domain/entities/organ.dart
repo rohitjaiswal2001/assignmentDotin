@@ -1,7 +1,10 @@
 import 'package:equatable/equatable.dart';
 
-/// The organs the "Organ Metrics" drawer can switch between.
+/// Everything the phenotype screen can show. [body] is the whole-body overview
+/// that the little figure in the app bar opens; the rest are the rows of the
+/// "Organ Metrics" drawer.
 enum OrganKind {
+  body('Body'),
   heart('Heart'),
   lungs('Lungs'),
   kidneys('kidneys'),

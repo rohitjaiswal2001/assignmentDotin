@@ -16,7 +16,7 @@ class OrganStage extends StatelessWidget {
     required this.heroTag,
     required this.onMarkerTap,
     this.heroScale = 0.96,
-    this.height = 330,
+    this.tall = false,
     super.key,
   });
 
@@ -27,21 +27,26 @@ class OrganStage extends StatelessWidget {
 
   /// Hero art height as a fraction of the organ box.
   final double heroScale;
-  final double height;
+
+  /// The whole-body figure needs a lot more vertical room than an organ.
+  final bool tall;
 
   @override
   Widget build(BuildContext context) {
     final palette = OrganPaletteScope.of(context);
+    final height = tall ? 480.0 : 392.0;
 
     return SizedBox(
       height: height,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
-          final calloutWidth = (width * 0.44).clamp(140.0, 200.0);
+          // Notes in the mock are a fixed slab pinned next to their dot, not
+          // flush with the screen edge.
+          final calloutWidth = (width * 0.335).clamp(118.0, 140.0);
 
-          // The organ only occupies the upper part, the pedestal takes the rest.
-          final organBox = height * 0.70;
+          // The hero only occupies the upper part, the pedestal takes the rest.
+          final organBox = height * (tall ? 0.80 : 0.76);
 
           return Stack(
             clipBehavior: Clip.none,
@@ -58,7 +63,7 @@ class OrganStage extends StatelessWidget {
                       child: Opacity(opacity: 0.85 + 0.15 * t, child: child),
                     ),
                     child: HoloPlatform(
-                      width: width * 0.62,
+                      width: width * 0.585,
                       accent: palette.accent,
                     ),
                   ),
@@ -75,10 +80,8 @@ class OrganStage extends StatelessWidget {
                     // Roughly a resting heart rate, looks alive without being
                     // distracting.
                     period: const Duration(milliseconds: 1150),
-                    builder: (context, t, child) => Transform.scale(
-                      scale: 1 + 0.022 * t,
-                      child: child,
-                    ),
+                    builder: (context, t, child) =>
+                        Transform.scale(scale: 1 + 0.022 * t, child: child),
                     child: Hero(
                       tag: heroTag,
                       child: Image.asset(
@@ -92,32 +95,15 @@ class OrganStage extends StatelessWidget {
                 ),
               ),
 
-              // Connector lines sit behind the notes but above the organ.
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: _ConnectorPainter(
-                      markers: markers,
-                      organHeight: organBox,
-                      calloutWidth: calloutWidth,
-                    ),
-                  ),
-                ),
-              ),
-
               for (final marker in markers) ...[
                 Positioned(
-                  left: marker.anchorX * width - 4.5,
-                  top: marker.anchorY * organBox - 4.5,
+                  left: marker.anchorX * width - 14.4,
+                  top: marker.anchorY * organBox - 14.4,
                   child: MarkerDot(color: _dotColor(marker.tone)),
                 ),
                 Positioned(
-                  left: marker.anchorX >= 0.5 ? null : 0,
-                  right: marker.anchorX >= 0.5 ? 0 : null,
-                  top: (marker.anchorY * organBox - 34).clamp(
-                    0.0,
-                    height - 96,
-                  ),
+                  left: _calloutLeft(marker, width, calloutWidth),
+                  top: (marker.anchorY * organBox - 26).clamp(0.0, height - 96),
                   width: calloutWidth,
                   child: _FloatIn(
                     fromLeft: marker.anchorX < 0.5,
@@ -134,6 +120,17 @@ class OrganStage extends StatelessWidget {
         },
       ),
     );
+  }
+
+  /// Sits the note just beside its dot, then keeps it on screen.
+  static double _calloutLeft(
+    InsightMarker marker,
+    double width,
+    double calloutWidth,
+  ) {
+    final dot = marker.anchorX * width;
+    final left = marker.anchorX >= 0.5 ? dot + 9 : dot - 7 - calloutWidth;
+    return left.clamp(10.0, width - calloutWidth - 10);
   }
 
   static Color _dotColor(InsightTone tone) => switch (tone) {
@@ -166,49 +163,4 @@ class _FloatIn extends StatelessWidget {
       child: child,
     );
   }
-}
-
-class _ConnectorPainter extends CustomPainter {
-  const _ConnectorPainter({
-    required this.markers,
-    required this.organHeight,
-    required this.calloutWidth,
-  });
-
-  final List<InsightMarker> markers;
-  final double organHeight;
-  final double calloutWidth;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    for (final marker in markers) {
-      final dot = Offset(
-        marker.anchorX * size.width,
-        marker.anchorY * organHeight,
-      );
-      final onRight = marker.anchorX >= 0.5;
-      final edgeX = onRight ? size.width - calloutWidth : calloutWidth;
-
-      // Nothing to draw when the note already overlaps its dot.
-      if ((onRight && edgeX >= dot.dx) || (!onRight && edgeX <= dot.dx)) {
-        continue;
-      }
-
-      final color = OrganStage._dotColor(marker.tone).withValues(alpha: 0.55);
-      canvas.drawLine(
-        dot,
-        Offset(edgeX, dot.dy),
-        Paint()
-          ..color = color
-          ..strokeWidth = 1
-          ..strokeCap = StrokeCap.round,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ConnectorPainter old) =>
-      old.markers != markers ||
-      old.organHeight != organHeight ||
-      old.calloutWidth != calloutWidth;
 }

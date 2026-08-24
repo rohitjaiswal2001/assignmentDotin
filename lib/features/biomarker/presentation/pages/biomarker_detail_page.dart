@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/di/service_locator.dart';
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/theme/organ_palette.dart';
@@ -31,20 +32,29 @@ class BiomarkerDetailPage extends StatelessWidget {
     backdrop: [Color(0xFF4A2E0C), Color(0xFF150C04), Color(0xFF050403)],
     gaugeTrack: Color(0xFF241804),
     gaugeSweep: [Color(0xFFFFD37A), Color(0xFFE9A23B), Color(0xFF7A4A12)],
+    dialRing: [Color(0xFFF0A62A), Color(0xFFF8D28C)],
+    dialTick: Color(0xFFFFB020),
+    dialBar: Color(0xFFFF8A2C),
+    dialDonut: [Color(0xFF8A5410), Color(0xFF5C380B)],
     cardTint: [Color(0xFF2A1B06), Color(0xFF140D04), Color(0xFF070502)],
+    glowAsset: AppAssets.glowYellow,
   );
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => BiomarkerCubit(sl<GetBiomarkerDetail>())..load(biomarkerId),
+      create: (_) =>
+          BiomarkerCubit(sl<GetBiomarkerDetail>())..load(biomarkerId),
       child: OrganPaletteScope(
         palette: _palette,
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: AmbientBackdrop(
             palette: _palette,
-            glowAlignment: const Alignment(0, -0.85),
+            glowAlignment: const Alignment(0, -0.92),
+            glowScale: 1,
+            softGlow: true,
+            dimBottom: true,
             child: BlocBuilder<BiomarkerCubit, BiomarkerState>(
               builder: (context, state) {
                 final detail = state.detail;
@@ -57,7 +67,10 @@ class BiomarkerDetailPage extends StatelessWidget {
                     ),
                   );
                 }
-                return _DetailBody(detail: detail, openImpacts: state.openImpacts);
+                return _DetailBody(
+                  detail: detail,
+                  openImpacts: state.openImpacts,
+                );
               },
             ),
           ),
@@ -78,14 +91,7 @@ class _DetailBody extends StatelessWidget {
     final cubit = context.read<BiomarkerCubit>();
 
     final sections = <Widget>[
-      const SizedBox(height: 6),
-      Center(
-        child: Text(
-          detail.name,
-          style: AppTextStyles.screenTitle.copyWith(fontSize: 22),
-        ),
-      ),
-      const SizedBox(height: 26),
+      const SizedBox(height: 18),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: _Reading(detail: detail),
@@ -93,10 +99,7 @@ class _DetailBody extends StatelessWidget {
       const SizedBox(height: 6),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 26),
-        child: ArcMeter(
-          stops: detail.dialStops,
-          fraction: detail.dialFraction,
-        ),
+        child: ArcMeter(stops: detail.dialStops, fraction: detail.dialFraction),
       ),
       const SizedBox(height: 14),
       Center(child: _StatusPill(detail: detail)),
@@ -105,15 +108,12 @@ class _DetailBody extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Text(
           'RANGES',
-          style: AppTextStyles.screenTitle.copyWith(
-            fontSize: 19,
-            letterSpacing: 1,
-          ),
+          style: AppTextStyles.sectionTitle.copyWith(fontSize: 17),
         ),
       ),
       const SizedBox(height: 16),
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         child: RangeLegend(bands: detail.bands),
       ),
       const SizedBox(height: 14),
@@ -121,7 +121,10 @@ class _DetailBody extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Text(
           detail.impactHeading,
-          style: AppTextStyles.caption.copyWith(fontSize: 12),
+          style: AppTextStyles.cardHeading.copyWith(
+            fontSize: 13.5,
+            color: AppColors.textMuted,
+          ),
         ),
       ),
       const SizedBox(height: 14),
@@ -142,13 +145,20 @@ class _DetailBody extends StatelessWidget {
           children: [
             Text(
               detail.aboutTitle,
-              style: AppTextStyles.bodyStrong.copyWith(
-                fontSize: 15,
-                letterSpacing: 0.4,
+              style: AppTextStyles.caption.copyWith(
+                fontSize: 17,
+                color: Colors.white,
               ),
             ),
-            const SizedBox(height: 10),
-            Text(detail.about, style: AppTextStyles.body),
+            const SizedBox(height: 14),
+            Text(
+              detail.about,
+              style: AppTextStyles.caption.copyWith(
+                fontSize: 15,
+                height: 1.5,
+                color: const Color(0xFFE4E6EA),
+              ),
+            ),
           ],
         ),
       ),
@@ -157,7 +167,10 @@ class _DetailBody extends StatelessWidget {
 
     return Column(
       children: [
-        const AppTopBar(title: 'Details'),
+        AppTopBar(
+          title: detail.name,
+          titleStyle: AppTextStyles.sectionTitle.copyWith(fontSize: 19),
+        ),
         Expanded(
           child: CustomScrollView(
             physics: const BouncingScrollPhysics(
@@ -223,28 +236,30 @@ class _StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 7),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.warn.withValues(alpha: 0.8)),
-        color: Colors.black.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: const Color(0xFFFFB800)),
+        color: Colors.black.withValues(alpha: 0.45),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
         children: [
           Text(
             detail.statusLabel,
-            style: AppTextStyles.bodyStrong.copyWith(
-              fontSize: 13,
-              color: AppColors.warn,
+            style: AppTextStyles.dialLabel.copyWith(
+              fontSize: 15,
+              color: const Color(0xFFFFE9A8),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 7),
           Text(
             detail.value.toStringAsFixed(1),
-            style: AppTextStyles.bodyStrong.copyWith(
-              fontSize: 13,
-              color: AppColors.warn,
+            style: AppTextStyles.dialLabel.copyWith(
+              fontSize: 17,
+              color: const Color(0xFFFFB800),
             ),
           ),
         ],

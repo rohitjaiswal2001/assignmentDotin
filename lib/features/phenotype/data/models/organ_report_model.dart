@@ -1,4 +1,5 @@
 import '../../domain/entities/organ_report.dart';
+import 'about_block_model.dart';
 import 'condition_score_model.dart';
 import 'insight_marker_model.dart';
 import 'marker_chip_model.dart';
@@ -22,6 +23,7 @@ class OrganReportModel extends OrganReport {
     required super.riskTitle,
     required super.risks,
     super.trend,
+    super.about,
   });
 
   factory OrganReportModel.fromJson(Map<String, dynamic> json) {
@@ -33,6 +35,7 @@ class OrganReportModel extends OrganReport {
     }
 
     final trend = json['trend'] as Map<String, dynamic>?;
+    final about = json['about'] as Map<String, dynamic>?;
 
     return OrganReportModel(
       organ: organKindFrom(json['organ'] as String),
@@ -55,6 +58,7 @@ class OrganReportModel extends OrganReport {
       riskTitle: json['riskTitle'] as String,
       risks: listOf('risks', RiskItemModel.fromJson),
       trend: trend == null ? null : TrendSeriesModel.fromJson(trend),
+      about: about == null ? null : AboutBlockModel.fromJson(about),
     );
   }
 }

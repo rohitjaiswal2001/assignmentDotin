@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/animated_counter.dart';
+import '../../../../core/widgets/badge_mark.dart';
 import '../../../../core/widgets/gradient_border_card.dart';
 import '../../domain/entities/risk_item.dart';
 
@@ -41,38 +42,36 @@ class _RiskRowState extends State<RiskRow> {
         duration: const Duration(milliseconds: 140),
         curve: Curves.easeOut,
         child: GradientBorderCard(
-          radius: 16,
-          padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
+          radius: 18,
+          padding: const EdgeInsets.fromLTRB(10, 10, 16, 10),
           borderColors: [
-            accent.withValues(alpha: 0.75),
-            accent.withValues(alpha: 0.18),
+            accent.withValues(alpha: 0.85),
+            accent.withValues(alpha: 0.22),
           ],
           fill: LinearGradient(
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
             colors: [
-              accent.withValues(alpha: 0.16),
-              accent.withValues(alpha: 0.04),
-              Colors.black.withValues(alpha: 0.35),
+              accent.withValues(alpha: 0.20),
+              accent.withValues(alpha: 0.05),
+              Colors.black,
             ],
+            stops: const [0, 0.45, 1],
           ),
           child: Row(
             children: [
-              _Badge(accent: accent),
+              BadgeMark(color: accent, size: 46),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      widget.item.name,
-                      style: AppTextStyles.bodyStrong.copyWith(fontSize: 15),
-                    ),
-                    const SizedBox(height: 3),
+                    Text(widget.item.name, style: AppTextStyles.rowTitle),
+                    const SizedBox(height: 4),
                     Text(
                       widget.item.reference,
-                      style: AppTextStyles.caption.copyWith(fontSize: 12.5),
+                      style: AppTextStyles.rowSubtitle,
                     ),
                   ],
                 ),
@@ -87,28 +86,6 @@ class _RiskRowState extends State<RiskRow> {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Badge extends StatelessWidget {
-  const _Badge({required this.accent});
-
-  final Color accent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 42,
-      height: 42,
-      decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(11),
-        border: Border.all(color: accent.withValues(alpha: 0.35)),
-      ),
-      child: Center(
-        child: Icon(Icons.verified_outlined, size: 21, color: accent),
       ),
     );
   }

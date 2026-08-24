@@ -68,9 +68,8 @@ class PhenotypeCubit extends Cubit<PhenotypeState> {
           errorMessage: failure.message,
         ),
       ),
-      (report) => emit(
-        state.copyWith(status: PhenotypeStatus.ready, report: report),
-      ),
+      (report) =>
+          emit(state.copyWith(status: PhenotypeStatus.ready, report: report)),
     );
   }
 

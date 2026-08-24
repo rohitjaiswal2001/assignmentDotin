@@ -130,7 +130,10 @@ class _Group extends StatelessWidget {
                   Expanded(
                     child: Text(
                       group.title,
-                      style: AppTextStyles.screenTitle.copyWith(fontSize: 15.5),
+                      style: AppTextStyles.sectionTitle.copyWith(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   if (group.expandable)
@@ -140,14 +143,15 @@ class _Group extends StatelessWidget {
                       child: Container(
                         width: 20,
                         height: 20,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          color: accent.withValues(alpha: 0.18),
+                          color: Color(0xFF3A3A3C),
                         ),
-                        child: Icon(
-                          Icons.keyboard_arrow_up,
-                          size: 15,
-                          color: accent,
+                        child: Center(
+                          child: CustomPaint(
+                            size: const Size(9, 6),
+                            painter: _Caret(accent),
+                          ),
                         ),
                       ),
                     ),
@@ -205,12 +209,11 @@ class _OrganTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
+            // The mock highlights the active row with a plain lighter slab,
+            // the organ colour never shows up in here.
             gradient: isSelected
-                ? LinearGradient(
-                    colors: [
-                      accent.withValues(alpha: 0.22),
-                      Colors.white.withValues(alpha: 0.02),
-                    ],
+                ? const LinearGradient(
+                    colors: [Color(0xFF3A3A3C), Color(0x00303032)],
                   )
                 : null,
           ),
@@ -226,8 +229,9 @@ class _OrganTile extends StatelessWidget {
               Expanded(
                 child: AnimatedDefaultTextStyle(
                   duration: AppMotion.quick,
-                  style: AppTextStyles.bodyStrong.copyWith(
-                    fontSize: isSelected ? 17 : 14,
+                  style: AppTextStyles.chipLabel.copyWith(
+                    fontSize: isSelected ? 16 : 12,
+                    height: 1.1,
                     color: isSelected
                         ? AppColors.textPrimary
                         : AppColors.textSecondary,
@@ -236,11 +240,36 @@ class _OrganTile extends StatelessWidget {
                 ),
               ),
               if (!organ.available)
-                const Icon(Icons.lock_outline, size: 14, color: AppColors.textFaint),
+                const Text('soon', style: AppTextStyles.link),
             ],
           ),
         ),
       ),
     );
   }
+}
+
+class _Caret extends CustomPainter {
+  const _Caret(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, size.height)
+        ..lineTo(size.width / 2, 0)
+        ..lineTo(size.width, size.height),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Caret old) => old.color != color;
 }

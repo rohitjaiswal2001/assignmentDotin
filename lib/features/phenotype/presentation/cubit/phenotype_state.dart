@@ -16,7 +16,7 @@ class PhenotypeState extends Equatable {
   const PhenotypeState({
     this.status = PhenotypeStatus.initial,
     this.mode = ViewMode.phenotype,
-    this.selected = OrganKind.heart,
+    this.selected = OrganKind.body,
     this.groups = const [],
     this.report,
     this.errorMessage,

@@ -17,9 +17,13 @@ class CacheFailure extends Failure {
 }
 
 class NotFoundFailure extends Failure {
-  const NotFoundFailure([super.message = 'We do not have a report for this yet.']);
+  const NotFoundFailure([
+    super.message = 'We do not have a report for this yet.',
+  ]);
 }
 
 class UnexpectedFailure extends Failure {
-  const UnexpectedFailure([super.message = 'Something went wrong. Please retry.']);
+  const UnexpectedFailure([
+    super.message = 'Something went wrong. Please retry.',
+  ]);
 }

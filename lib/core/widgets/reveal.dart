@@ -17,7 +17,7 @@ class Reveal extends StatefulWidget {
     super.key,
   });
 
-   Reveal.staggered({
+  Reveal.staggered({
     required this.child,
     required int index,
     this.offset = 26,

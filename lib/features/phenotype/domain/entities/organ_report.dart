@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import 'about_block.dart';
 import 'condition_score.dart';
 import 'insight_marker.dart';
 import 'marker_chip.dart';
@@ -28,6 +29,7 @@ class OrganReport extends Equatable {
     required this.riskTitle,
     required this.risks,
     this.trend,
+    this.about,
   });
 
   final OrganKind organ;
@@ -57,6 +59,12 @@ class OrganReport extends Equatable {
   /// Only some reports carry a chart.
   final TrendSeries? trend;
 
+  /// Only the whole-body overview carries the ABOUT panel.
+  final AboutBlock? about;
+
+  /// The body overview is the one screen with the Genotype / Phenotype toggle.
+  bool get isOverview => organ == OrganKind.body;
+
   @override
   List<Object?> get props => [
     organ,
@@ -72,5 +80,6 @@ class OrganReport extends Equatable {
     riskTitle,
     risks,
     trend,
+    about,
   ];
 }

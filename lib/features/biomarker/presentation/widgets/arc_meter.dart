@@ -7,19 +7,15 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/biomarker_detail.dart';
 import 'tone_colors.dart';
 
-/// Wide half-dial on the biomarker detail screen. Each range gets its own
-/// coloured slice and the needle animates to the reading on first build.
+/// Half dial on the biomarker detail screen.
+///
+/// Exactly 180 degrees, six equal coloured slices, captions parked outside the
+/// band and a tapered pointer hinged on a white hub sitting on the baseline.
 class ArcMeter extends StatefulWidget {
-  const ArcMeter({
-    required this.stops,
-    required this.fraction,
-    this.height = 150,
-    super.key,
-  });
+  const ArcMeter({required this.stops, required this.fraction, super.key});
 
   final List<BiomarkerRange> stops;
   final double fraction;
-  final double height;
 
   @override
   State<ArcMeter> createState() => _ArcMeterState();
@@ -46,13 +42,16 @@ class _ArcMeterState extends State<ArcMeter>
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
-      aspectRatio: 1.85,
-      child: AnimatedBuilder(
-        animation: _needle,
-        builder: (context, _) => CustomPaint(
-          painter: _ArcPainter(
-            stops: widget.stops,
-            fraction: _needle.value.clamp(0.0, 1.0),
+      // Wide enough for the VERY LOW / VERY HIGH captions to sit beside the arc.
+      aspectRatio: 1.72,
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _needle,
+          builder: (context, _) => CustomPaint(
+            painter: _ArcPainter(
+              stops: widget.stops,
+              fraction: _needle.value.clamp(0.0, 1.0),
+            ),
           ),
         ),
       ),
@@ -66,71 +65,115 @@ class _ArcPainter extends CustomPainter {
   final List<BiomarkerRange> stops;
   final double fraction;
 
-  /// The arc opens a little past a half circle, same as the mock.
-  static const double _start = math.pi * 0.94;
-  static const double _sweep = math.pi * 1.12;
+  static const double _start = math.pi; // 9 o'clock
+  static const double _sweep = math.pi; // to 3 o'clock
 
   @override
   void paint(Canvas canvas, Size size) {
     if (stops.isEmpty) return;
 
-    final center = Offset(size.width / 2, size.height * 0.86);
-    final radius = math.min(size.width / 2, size.height) * 0.82;
-    final rect = Rect.fromCircle(center: center, radius: radius);
+    // The arc is inset so the outermost captions still land inside the box.
+    final radius = size.width * 0.355;
+    final centre = Offset(size.width / 2, size.height - radius * 0.09);
+    final band = radius * 0.115;
+    final rect = Rect.fromCircle(center: centre, radius: radius - band / 2);
+
+    _under(canvas, centre, radius - band);
 
     final slice = _sweep / stops.length;
-    const gap = 0.012;
-
     for (var i = 0; i < stops.length; i++) {
-      final from = _start + slice * i + gap;
+      final from = _start + slice * i;
       canvas.drawArc(
         rect,
         from,
-        slice - gap * 2,
+        slice,
         false,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = radius * 0.20
+          ..strokeWidth = band
           ..color = ToneColors.of(stops[i].tone),
       );
 
-      _sliceLabel(canvas, center, radius, from + (slice - gap * 2) / 2, i);
+      // Hairline cut between neighbouring slices.
+      if (i > 0) {
+        canvas.drawLine(
+          _at(centre, radius - band, from),
+          _at(centre, radius, from),
+          Paint()
+            ..strokeWidth = 1.6
+            ..color = Colors.black.withValues(alpha: 0.85),
+        );
+      }
+
+      _caption(canvas, centre, radius, from + slice / 2, stops[i].label);
     }
 
-    // Tick marks sitting on the inner edge of the band.
-    for (var i = 0; i <= 40; i++) {
-      final a = _start + _sweep * (i / 40);
-      canvas.drawLine(
-        Offset(
-          center.dx + math.cos(a) * radius * 0.88,
-          center.dy + math.sin(a) * radius * 0.88,
-        ),
-        Offset(
-          center.dx + math.cos(a) * radius * 0.94,
-          center.dy + math.sin(a) * radius * 0.94,
-        ),
-        Paint()
-          ..strokeWidth = 1
-          ..color = Colors.black.withValues(alpha: 0.35),
-      );
-    }
-
-    _needle(canvas, center, radius);
+    _pointer(canvas, centre, radius - band);
   }
 
-  void _needle(Canvas canvas, Offset center, double radius) {
+  Offset _at(Offset c, double r, double a) =>
+      Offset(c.dx + math.cos(a) * r, c.dy + math.sin(a) * r);
+
+  /// Warm haze sitting in the bowl of the dial.
+  void _under(Canvas canvas, Offset centre, double r) {
+    final rect = Rect.fromCircle(center: centre, radius: r);
+    canvas
+      ..save()
+      ..clipRect(Rect.fromLTRB(rect.left, rect.top, rect.right, centre.dy))
+      ..drawOval(
+        rect,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              const Color(0xFF8A7A0B).withValues(alpha: 0.85),
+              const Color(0xFF3A340A).withValues(alpha: 0.5),
+              Colors.transparent,
+            ],
+            stops: const [0, 0.45, 1],
+          ).createShader(rect),
+      )
+      ..restore();
+  }
+
+  void _caption(
+    Canvas canvas,
+    Offset centre,
+    double radius,
+    double angle,
+    String label,
+  ) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: AppTextStyles.dialLabel.copyWith(
+          fontSize: radius * 0.075,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.2,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+
+    // Park the caption just clear of the band, allowing for its own width.
+    final r = radius * 1.06 + tp.width * 0.5 * math.cos(angle).abs();
+    final at = _at(centre, r, angle);
+    tp.paint(canvas, at - Offset(tp.width / 2, tp.height / 2));
+  }
+
+  void _pointer(Canvas canvas, Offset centre, double reach) {
     final a = _start + _sweep * fraction;
-    final tip = Offset(
-      center.dx + math.cos(a) * radius * 0.96,
-      center.dy + math.sin(a) * radius * 0.96,
-    );
+    final hub = Offset(centre.dx, centre.dy);
+    final tip = _at(hub, reach * 0.94, a);
+    final w = reach * 0.032;
     final left = Offset(
-      center.dx + math.cos(a + math.pi / 2) * 5,
-      center.dy + math.sin(a + math.pi / 2) * 5,
+      hub.dx + math.cos(a + math.pi / 2) * w,
+      hub.dy + math.sin(a + math.pi / 2) * w,
     );
     final right = Offset(
-      center.dx + math.cos(a - math.pi / 2) * 5,
-      center.dy + math.sin(a - math.pi / 2) * 5,
+      hub.dx + math.cos(a - math.pi / 2) * w,
+      hub.dy + math.sin(a - math.pi / 2) * w,
     );
 
     canvas
@@ -140,51 +183,22 @@ class _ArcPainter extends CustomPainter {
           ..lineTo(left.dx, left.dy)
           ..lineTo(right.dx, right.dy)
           ..close(),
-        Paint()..color = Colors.white,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.bottomCenter,
+            end: Alignment.topCenter,
+            colors: const [Color(0xFF6E6E6E), Color(0xFFFFFFFF)],
+          ).createShader(Rect.fromPoints(hub, tip)),
       )
+      ..drawCircle(hub, reach * 0.085, Paint()..color = Colors.white)
       ..drawCircle(
-        Offset(center.dx, center.dy + 6),
-        9,
-        Paint()..color = Colors.white,
-      )
-      ..drawCircle(
-        Offset(center.dx, center.dy + 6),
-        9,
+        hub,
+        reach * 0.085,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5
-          ..color = Colors.black.withValues(alpha: 0.25),
+          ..strokeWidth = 2
+          ..color = Colors.black.withValues(alpha: 0.45),
       );
-  }
-
-  void _sliceLabel(
-    Canvas canvas,
-    Offset center,
-    double radius,
-    double angle,
-    int index,
-  ) {
-    // Alternate inside / outside so the six labels never collide.
-    final outside = index == 0 || index == stops.length - 1;
-    final r = outside ? radius * 1.16 : radius * 0.72;
-
-    final tp = TextPainter(
-      text: TextSpan(
-        text: stops[index].label,
-        style: AppTextStyles.chipLabel.copyWith(
-          fontSize: 8.5,
-          color: Colors.white.withValues(alpha: 0.75),
-          letterSpacing: 0.4,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-
-    final at = Offset(
-      center.dx + math.cos(angle) * r,
-      center.dy + math.sin(angle) * r,
-    );
-    tp.paint(canvas, at - Offset(tp.width / 2, tp.height / 2));
   }
 
   @override

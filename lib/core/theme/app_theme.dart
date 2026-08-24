@@ -17,7 +17,7 @@ abstract final class AppTheme {
         onSurface: AppColors.textPrimary,
       ),
       splashFactory: InkSparkle.splashFactory,
-      textTheme: base.textTheme.apply(fontFamily: AppFonts.body),
+      textTheme: base.textTheme.apply(fontFamily: AppFonts.ui),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,

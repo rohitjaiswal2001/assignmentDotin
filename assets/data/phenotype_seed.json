@@ -1,702 +1,957 @@
 {
-  "groups": [
+ "groups": [
+  {
+   "title": "Organ Metrics",
+   "expandable": true,
+   "organs": [
     {
-      "title": "Organ Metrics",
-      "expandable": true,
-      "organs": [
-        {
-          "kind": "heart",
-          "icon": "assets/images/icons/heart.png",
-          "available": true
-        },
-        {
-          "kind": "lungs",
-          "icon": "assets/images/icons/lungs.png",
-          "available": true
-        },
-        {
-          "kind": "kidneys",
-          "icon": "assets/images/icons/kidneys.png",
-          "available": true
-        },
-        {
-          "kind": "brain",
-          "icon": "assets/images/icons/brain.png",
-          "available": true
-        },
-        {
-          "kind": "bones",
-          "icon": "assets/images/icons/bones.png",
-          "available": false
-        },
-        {
-          "kind": "stomach",
-          "icon": "assets/images/icons/stomach.png",
-          "available": false
-        },
-        {
-          "kind": "intestine",
-          "icon": "assets/images/icons/intestine.png",
-          "available": false
-        }
-      ]
+     "kind": "heart",
+     "icon": "assets/images/icons/heart.png",
+     "available": true
     },
     {
-      "title": "Blood Metrics",
-      "expandable": false,
-      "organs": []
+     "kind": "lungs",
+     "icon": "assets/images/icons/lungs.png",
+     "available": true
     },
     {
-      "title": "Hormone",
-      "expandable": false,
-      "organs": []
+     "kind": "kidneys",
+     "icon": "assets/images/icons/kidneys.png",
+     "available": true
+    },
+    {
+     "kind": "brain",
+     "icon": "assets/images/icons/brain.png",
+     "available": true
+    },
+    {
+     "kind": "bones",
+     "icon": "assets/images/icons/bones.png",
+     "available": false
+    },
+    {
+     "kind": "stomach",
+     "icon": "assets/images/icons/stomach.png",
+     "available": false
+    },
+    {
+     "kind": "intestine",
+     "icon": "assets/images/icons/intestine.png",
+     "available": false
     }
-  ],
-  "reports": [
+   ]
+  },
+  {
+   "title": "Blood Metrics",
+   "expandable": false,
+   "organs": []
+  },
+  {
+   "title": "Hormone",
+   "expandable": false,
+   "organs": []
+  }
+ ],
+ "reports": [
+  {
+   "organ": "body",
+   "overviewTitle": "Health Conditions Overview",
+   "heroImage": "assets/images/organs/body.png",
+   "heroScale": 1.0,
+   "mood": "healthy",
+   "markers": [
     {
-      "organ": "heart",
-      "overviewTitle": "Heart Conditions Overview",
-      "heroImage": "assets/images/organs/heart.png",
-      "mood": "critical",
-      "markers": [
-        {
-          "id": "h1",
-          "message": "Recovery phase with mild discomfort noted",
-          "tone": "positive",
-          "anchorX": 0.6,
-          "anchorY": 0.24,
-          "actionLabel": "View in Details"
-        },
-        {
-          "id": "h2",
-          "message": "Better Cardiac Condition than Past.",
-          "tone": "positive",
-          "anchorX": 0.4,
-          "anchorY": 0.36,
-          "actionLabel": null
-        },
-        {
-          "id": "h3",
-          "message": "Notice a minor blockage in the lower 4 th chamber.",
-          "tone": "negative",
-          "anchorX": 0.44,
-          "anchorY": 0.72,
-          "actionLabel": null
-        }
-      ],
-      "score": {
-        "title": "Heart Attack (Myocardial Infarction)",
-        "percent": 30,
-        "threshold": 40,
-        "ticks": [
-          0,
-          20,
-          60,
-          80
-        ]
-      },
-      "recommendation": {
-        "headline": "For individuals who have experienced a heart attack (myocardial infarction), it is crucial to follow these health recommendations:",
-        "numbered": true,
-        "bullets": [
-          "Adopt a Heart-Healthy Diet - Eat more fruits, vegetables, whole grains, and lean proteins. Reduce salt, sugar, and unhealthy fats.",
-          "Regular Exercise - Engage in at least 30 minutes of moderate exercise (walking, cycling, swimming) most days of the week.",
-          "Manage Stress - Practice meditation, deep breathing, or yoga to keep stress levels in check.",
-          "Quit Smoking & Limit Alcohol - Avoid tobacco and limit alcohol intake to protect your heart.",
-          "Monitor Blood Pressure & Cholesterol - Regularly check your vitals and follow medical advice if needed.",
-          "Take Prescribed Medications - Follow your doctor's recommendations for heart health management.",
-          "Seek Immediate Help for Symptoms - If you experience chest pain, shortness of breath, or nausea, get medical help immediately."
-        ]
-      },
-      "strengths": [],
-      "weaknesses": [
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        }
-      ],
-      "riskTitle": "Chronic Heart Disease Risk Assessment",
-      "risks": [
-        {
-          "name": "Mentzer",
-          "reference": "12.3 - 15.5 secs",
-          "value": 16.7,
-          "level": "moderate"
-        },
-        {
-          "name": "HCV AntiBody",
-          "reference": "< 0.389",
-          "value": 56.6,
-          "level": "low"
-        },
-        {
-          "name": "Apolipoprotine A1",
-          "reference": "12.3 - 15.5 secs",
-          "value": 14.9,
-          "level": "high"
-        },
-        {
-          "name": "Prothorombine Time",
-          "reference": "12.3 - 15.5 secs",
-          "value": 6.2,
-          "level": "moderate"
-        },
-        {
-          "name": "HCV AntiBody",
-          "reference": "< 0.389",
-          "value": 26.0,
-          "level": "low"
-        },
-        {
-          "name": "Immunoglobulim E2",
-          "reference": "< 152.9 KU/L",
-          "value": 69.0,
-          "level": "high"
-        }
-      ],
-      "trend": null,
-      "heroScale": 0.96
+     "id": "b1",
+     "message": "Recovery slight pain in the left side neck.",
+     "tone": "positive",
+     "anchorX": 0.6,
+     "anchorY": 0.17,
+     "actionLabel": "View in Details"
     },
     {
-      "organ": "lungs",
-      "overviewTitle": "Lungs Conditions Overview",
-      "heroImage": "assets/images/icons/lungs.png",
-      "mood": "watch",
-      "markers": [
-        {
-          "id": "l1",
-          "message": "Better Respiration Condition than Past.",
-          "tone": "positive",
-          "anchorX": 0.34,
-          "anchorY": 0.2,
-          "actionLabel": null
-        },
-        {
-          "id": "l2",
-          "message": "Recovery phase with better oxygen Supply",
-          "tone": "positive",
-          "anchorX": 0.66,
-          "anchorY": 0.38,
-          "actionLabel": "View in Details"
-        },
-        {
-          "id": "l3",
-          "message": "Notice a minor blockage in the lower.",
-          "tone": "negative",
-          "anchorX": 0.32,
-          "anchorY": 0.62,
-          "actionLabel": null
-        }
-      ],
-      "score": {
-        "title": "Lungs Condition",
-        "percent": 66,
-        "threshold": 40,
-        "ticks": [
-          0,
-          20,
-          60,
-          80
-        ]
-      },
-      "recommendation": {
-        "headline": "Lungs Health Recommendation :",
-        "numbered": false,
-        "bullets": [
-          "Maintaining healthy lungs is essential for overall well-being and vitality.",
-          "Eating a lung-friendly diet rich in fruits, vegetables, whole grains, and antioxidants to support respiratory health.",
-          "Avoiding smoking, air pollution, and harmful chemicals to protect lung function.",
-          "Staying active with regular aerobic exercise, such as walking, swimming, or cycling, to strengthen lung capacity.",
-          "Practicing deep breathing exercises and maintaining good posture to improve airflow."
-        ]
-      },
-      "strengths": [
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        }
-      ],
-      "weaknesses": [
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        }
-      ],
-      "riskTitle": "Chronic lungs Disease Risk Assessment",
-      "risks": [
-        {
-          "name": "Mentzer",
-          "reference": "12.3 - 15.5 secs",
-          "value": 16.7,
-          "level": "moderate"
-        },
-        {
-          "name": "HCV AntiBody",
-          "reference": "< 0.389",
-          "value": 56.6,
-          "level": "low"
-        },
-        {
-          "name": "Apolipoprotine A1",
-          "reference": "12.3 - 15.5 secs",
-          "value": 14.9,
-          "level": "high"
-        },
-        {
-          "name": "Prothorombine Time",
-          "reference": "12.3 - 15.5 secs",
-          "value": 6.2,
-          "level": "moderate"
-        },
-        {
-          "name": "HCV AntiBody",
-          "reference": "< 0.389",
-          "value": 26.0,
-          "level": "low"
-        },
-        {
-          "name": "Immunoglobulim E2",
-          "reference": "< 152.9 KU/L",
-          "value": 69.0,
-          "level": "high"
-        }
-      ],
-      "trend": null,
-      "heroScale": 0.46
+     "id": "b2",
+     "message": "Chronics Lungs Problem",
+     "tone": "negative",
+     "anchorX": 0.44,
+     "anchorY": 0.33,
+     "actionLabel": null
     },
     {
-      "organ": "kidneys",
-      "overviewTitle": "Kidney Conditions Overview",
-      "heroImage": "assets/images/icons/kidneys.png",
-      "mood": "healthy",
-      "markers": [
-        {
-          "id": "k1",
-          "message": "Filtration rate back in the healthy band.",
-          "tone": "positive",
-          "anchorX": 0.62,
-          "anchorY": 0.26,
-          "actionLabel": "View in Details"
-        },
-        {
-          "id": "k2",
-          "message": "Hydration levels look steady this month.",
-          "tone": "positive",
-          "anchorX": 0.36,
-          "anchorY": 0.44,
-          "actionLabel": null
-        }
-      ],
-      "score": {
-        "title": "Kidney Condition",
-        "percent": 76,
-        "threshold": 40,
-        "ticks": [
-          0,
-          20,
-          60,
-          80
-        ]
-      },
-      "recommendation": {
-        "headline": "Kidney Health Recommendation :",
-        "numbered": false,
-        "bullets": [
-          "Drinking enough water through the day keeps the filtration load light.",
-          "Keeping salt and processed food low helps blood pressure and the kidneys together.",
-          "Getting creatinine and eGFR checked every six months.",
-          "Avoiding painkillers taken without a prescription, they are hard on the kidneys."
-        ]
-      },
-      "strengths": [
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        }
-      ],
-      "weaknesses": [
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        }
-      ],
-      "riskTitle": "Chronic Kidney Disease Risk Assessment",
-      "risks": [
-        {
-          "name": "Mentzer",
-          "reference": "12.3 - 15.5 secs",
-          "value": 16.7,
-          "level": "moderate"
-        },
-        {
-          "name": "HCV AntiBody",
-          "reference": "< 0.389",
-          "value": 56.6,
-          "level": "low"
-        },
-        {
-          "name": "Apolipoprotine A1",
-          "reference": "12.3 - 15.5 secs",
-          "value": 14.9,
-          "level": "high"
-        },
-        {
-          "name": "Prothorombine Time",
-          "reference": "12.3 - 15.5 secs",
-          "value": 6.2,
-          "level": "moderate"
-        },
-        {
-          "name": "HCV AntiBody",
-          "reference": "< 0.389",
-          "value": 26.0,
-          "level": "low"
-        }
-      ],
-      "trend": null,
-      "heroScale": 0.46
-    },
-    {
-      "organ": "brain",
-      "overviewTitle": "Health Conditions Overview",
-      "heroImage": "assets/images/icons/brain.png",
-      "mood": "healthy",
-      "markers": [
-        {
-          "id": "b1",
-          "message": "Recovery slight pain in the left side neck.",
-          "tone": "positive",
-          "anchorX": 0.66,
-          "anchorY": 0.2,
-          "actionLabel": "View in Details"
-        },
-        {
-          "id": "b2",
-          "message": "Chronics Lungs Problem",
-          "tone": "negative",
-          "anchorX": 0.3,
-          "anchorY": 0.3,
-          "actionLabel": null
-        },
-        {
-          "id": "b3",
-          "message": "Knee Problems",
-          "tone": "negative",
-          "anchorX": 0.28,
-          "anchorY": 0.62,
-          "actionLabel": null
-        }
-      ],
-      "score": {
-        "title": "Immune system strength",
-        "percent": 30,
-        "threshold": 40,
-        "ticks": [
-          0,
-          20,
-          60,
-          80
-        ]
-      },
-      "recommendation": {
-        "headline": "Immune System Recommendation:",
-        "numbered": false,
-        "bullets": [
-          "Maintaining a strong immune system is essential for overall health and protection against illness.",
-          "Eating a balanced diet rich in fruits, vegetables, and proteins.",
-          "Staying hydrated and getting enough sleep (7-8 hours).",
-          "Regular exercise to boost immunity and reduce stress."
-        ]
-      },
-      "strengths": [
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        }
-      ],
-      "weaknesses": [
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        },
-        {
-          "value": "0.05",
-          "label": "HCV Antibody"
-        }
-      ],
-      "riskTitle": "Chronic Neuro Risk Assessment",
-      "risks": [
-        {
-          "name": "Mentzer",
-          "reference": "12.3 - 15.5 secs",
-          "value": 16.7,
-          "level": "moderate"
-        },
-        {
-          "name": "HCV AntiBody",
-          "reference": "< 0.389",
-          "value": 56.6,
-          "level": "low"
-        },
-        {
-          "name": "Apolipoprotine A1",
-          "reference": "12.3 - 15.5 secs",
-          "value": 14.9,
-          "level": "high"
-        },
-        {
-          "name": "Prothorombine Time",
-          "reference": "12.3 - 15.5 secs",
-          "value": 6.2,
-          "level": "moderate"
-        },
-        {
-          "name": "HCV AntiBody",
-          "reference": "< 0.389",
-          "value": 26.0,
-          "level": "low"
-        },
-        {
-          "name": "Immunoglobulim E2",
-          "reference": "< 152.9 KU/L",
-          "value": 69.0,
-          "level": "high"
-        }
-      ],
-      "trend": {
-        "id": "dopamine",
-        "title": "Dopamine Levels During Physical Activity",
-        "axisLabel": "Meditation Stats",
-        "minY": 50,
-        "maxY": 100,
-        "points": [
-          {
-            "x": 0,
-            "y": 76.6
-          },
-          {
-            "x": 5,
-            "y": 83.5
-          },
-          {
-            "x": 10,
-            "y": 94.3
-          },
-          {
-            "x": 15,
-            "y": 93.7
-          },
-          {
-            "x": 20,
-            "y": 97.9
-          },
-          {
-            "x": 25,
-            "y": 93.2
-          },
-          {
-            "x": 30,
-            "y": 84.1
-          },
-          {
-            "x": 35,
-            "y": 78.9
-          },
-          {
-            "x": 40,
-            "y": 65.4
-          },
-          {
-            "x": 45,
-            "y": 59.6
-          },
-          {
-            "x": 50,
-            "y": 52
-          },
-          {
-            "x": 55,
-            "y": 52
-          },
-          {
-            "x": 60,
-            "y": 52
-          },
-          {
-            "x": 65,
-            "y": 56.3
-          },
-          {
-            "x": 70,
-            "y": 57.3
-          },
-          {
-            "x": 75,
-            "y": 66.3
-          },
-          {
-            "x": 80,
-            "y": 77.9
-          },
-          {
-            "x": 85,
-            "y": 87.4
-          },
-          {
-            "x": 90,
-            "y": 88.8
-          },
-          {
-            "x": 95,
-            "y": 88.0
-          },
-          {
-            "x": 100,
-            "y": 89.7
-          },
-          {
-            "x": 105,
-            "y": 75.9
-          },
-          {
-            "x": 110,
-            "y": 73.7
-          },
-          {
-            "x": 115,
-            "y": 59.4
-          },
-          {
-            "x": 120,
-            "y": 52
-          }
-        ]
-      },
-      "heroScale": 0.46
+     "id": "b3",
+     "message": "Knee Problems",
+     "tone": "negative",
+     "anchorX": 0.44,
+     "anchorY": 0.74,
+     "actionLabel": null
     }
-  ]
+   ],
+   "score": {
+    "title": "Immune system strength",
+    "percent": 30,
+    "threshold": 40,
+    "ticks": [
+     0,
+     20,
+     60,
+     80
+    ]
+   },
+   "trend": {
+    "id": "dopamine",
+    "title": "Dopamine Levels During Physical Activity",
+    "axisLabel": "Meditation Stats",
+    "minY": 50,
+    "maxY": 100,
+    "points": [
+     {
+      "x": 0,
+      "y": 76.6
+     },
+     {
+      "x": 5,
+      "y": 83.5
+     },
+     {
+      "x": 10,
+      "y": 94.3
+     },
+     {
+      "x": 15,
+      "y": 93.7
+     },
+     {
+      "x": 20,
+      "y": 97.9
+     },
+     {
+      "x": 25,
+      "y": 93.2
+     },
+     {
+      "x": 30,
+      "y": 84.1
+     },
+     {
+      "x": 35,
+      "y": 78.9
+     },
+     {
+      "x": 40,
+      "y": 65.4
+     },
+     {
+      "x": 45,
+      "y": 59.6
+     },
+     {
+      "x": 50,
+      "y": 52
+     },
+     {
+      "x": 55,
+      "y": 52
+     },
+     {
+      "x": 60,
+      "y": 52
+     },
+     {
+      "x": 65,
+      "y": 56.3
+     },
+     {
+      "x": 70,
+      "y": 57.3
+     },
+     {
+      "x": 75,
+      "y": 66.3
+     },
+     {
+      "x": 80,
+      "y": 77.9
+     },
+     {
+      "x": 85,
+      "y": 87.4
+     },
+     {
+      "x": 90,
+      "y": 88.8
+     },
+     {
+      "x": 95,
+      "y": 88.0
+     },
+     {
+      "x": 100,
+      "y": 89.7
+     },
+     {
+      "x": 105,
+      "y": 75.9
+     },
+     {
+      "x": 110,
+      "y": 73.7
+     },
+     {
+      "x": 115,
+      "y": 59.4
+     },
+     {
+      "x": 120,
+      "y": 52
+     }
+    ]
+   },
+   "about": {
+    "title": "ABOUT Hyperprolactinemia",
+    "body": "This condition is characterized by abnormally high levels of prolactin in the blood, which can result from various factors, including dopamine dysfunction, certain medications, or tumors of the pituitary gland (prolactinomas).",
+    "badgeValue": "95%",
+    "badgeLabel": "Hyperprolactinemia Score",
+    "image": "assets/images/icons/dna.png"
+   },
+   "recommendation": {
+    "headline": "Immune System Recommendation:",
+    "numbered": false,
+    "bullets": [
+     "Maintaining a strong immune system is essential for overall health and protection against illness. We recommend:",
+     "Eating a balanced diet rich in fruits, vegetables, and proteins.",
+     "Staying hydrated and getting enough sleep (7 - 8 hours).",
+     "Regular exercise to boost immunity and reduce stress."
+    ]
+   },
+   "strengths": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "riskTitle": "Overall Wellness Profile",
+   "risks": [
+    {
+     "name": "Overall Wellness Profile",
+     "reference": "Your genetic snapshot of overall health.",
+     "value": 76.9,
+     "level": "low"
+    },
+    {
+     "name": "Hormone Regulation Score",
+     "reference": "< 0.389",
+     "value": 56.6,
+     "level": "low"
+    },
+    {
+     "name": "Stress Tolerance and Recovery",
+     "reference": "12.3 - 15.5 secs",
+     "value": 14.9,
+     "level": "high"
+    },
+    {
+     "name": "Heart Rate Variability (HRV)",
+     "reference": "12.3 - 15.5 secs",
+     "value": 6.2,
+     "level": "moderate"
+    },
+    {
+     "name": "Resting Heart Rate (RHR)",
+     "reference": "< 0.389",
+     "value": 26.0,
+     "level": "low"
+    }
+   ]
+  },
+  {
+   "organ": "heart",
+   "overviewTitle": "Heart Conditions Overview",
+   "heroImage": "assets/images/organs/heart.png",
+   "mood": "critical",
+   "markers": [
+    {
+     "id": "h1",
+     "message": "Recovery phase with mild discomfort noted",
+     "tone": "positive",
+     "anchorX": 0.63,
+     "anchorY": 0.2,
+     "actionLabel": "View in Details"
+    },
+    {
+     "id": "h2",
+     "message": "Better Cardiac Condition than Past.",
+     "tone": "positive",
+     "anchorX": 0.34,
+     "anchorY": 0.36,
+     "actionLabel": null
+    },
+    {
+     "id": "h3",
+     "message": "Notice a minor blockage in the lower 4 th chamber.",
+     "tone": "negative",
+     "anchorX": 0.41,
+     "anchorY": 0.7,
+     "actionLabel": null
+    }
+   ],
+   "score": {
+    "title": "Heart Attack (Myocardial Infarction)",
+    "percent": 30,
+    "threshold": 40,
+    "ticks": [
+     0,
+     20,
+     60,
+     80
+    ]
+   },
+   "recommendation": {
+    "headline": "For individuals who have experienced a heart attack (myocardial infarction), it is crucial to follow these health recommendations:",
+    "numbered": true,
+    "bullets": [
+     "Adopt a Heart-Healthy Diet - Eat more fruits, vegetables, whole grains, and lean proteins. Reduce salt, sugar, and unhealthy fats.",
+     "Regular Exercise - Engage in at least 30 minutes of moderate exercise (walking, cycling, swimming) most days of the week.",
+     "Manage Stress - Practice meditation, deep breathing, or yoga to keep stress levels in check.",
+     "Quit Smoking & Limit Alcohol - Avoid tobacco and limit alcohol intake to protect your heart.",
+     "Monitor Blood Pressure & Cholesterol - Regularly check your vitals and follow medical advice if needed.",
+     "Take Prescribed Medications - Follow your doctor's recommendations for heart health management.",
+     "Seek Immediate Help for Symptoms - If you experience chest pain, shortness of breath, or nausea, get medical help immediately."
+    ]
+   },
+   "strengths": [],
+   "weaknesses": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "riskTitle": "Chronic Heart Disease Risk Assessment",
+   "risks": [
+    {
+     "name": "Mentzer",
+     "reference": "12.3 - 15.5 secs",
+     "value": 16.7,
+     "level": "moderate"
+    },
+    {
+     "name": "HCV AntiBody",
+     "reference": "< 0.389",
+     "value": 56.6,
+     "level": "low"
+    },
+    {
+     "name": "Apolipoprotine A1",
+     "reference": "12.3 - 15.5 secs",
+     "value": 14.9,
+     "level": "high"
+    },
+    {
+     "name": "Prothorombine Time",
+     "reference": "12.3 - 15.5 secs",
+     "value": 6.2,
+     "level": "moderate"
+    },
+    {
+     "name": "HCV AntiBody",
+     "reference": "< 0.389",
+     "value": 26.0,
+     "level": "low"
+    },
+    {
+     "name": "Immunoglobulim E2",
+     "reference": "< 152.9 KU/L",
+     "value": 69.0,
+     "level": "high"
+    }
+   ],
+   "trend": null,
+   "heroScale": 0.94
+  },
+  {
+   "organ": "lungs",
+   "overviewTitle": "Lungs Conditions Overview",
+   "heroImage": "assets/images/organs/lungs.png",
+   "mood": "watch",
+   "markers": [
+    {
+     "id": "l1",
+     "message": "Better Respiration Condition than Past.",
+     "tone": "positive",
+     "anchorX": 0.33,
+     "anchorY": 0.22,
+     "actionLabel": null
+    },
+    {
+     "id": "l2",
+     "message": "Recovery phase with better oxygen Supply",
+     "tone": "positive",
+     "anchorX": 0.66,
+     "anchorY": 0.4,
+     "actionLabel": "View in Details"
+    },
+    {
+     "id": "l3",
+     "message": "Notice a minor blockage in the lower.",
+     "tone": "negative",
+     "anchorX": 0.34,
+     "anchorY": 0.66,
+     "actionLabel": null
+    }
+   ],
+   "score": {
+    "title": "Lungs Condition",
+    "percent": 66,
+    "threshold": 40,
+    "ticks": [
+     0,
+     20,
+     60,
+     80
+    ]
+   },
+   "recommendation": {
+    "headline": "Lungs Health Recommendation :",
+    "numbered": false,
+    "bullets": [
+     "Maintaining healthy lungs is essential for overall well-being and vitality.",
+     "Eating a lung-friendly diet rich in fruits, vegetables, whole grains, and antioxidants to support respiratory health.",
+     "Avoiding smoking, air pollution, and harmful chemicals to protect lung function.",
+     "Staying active with regular aerobic exercise, such as walking, swimming, or cycling, to strengthen lung capacity.",
+     "Practicing deep breathing exercises and maintaining good posture to improve airflow."
+    ]
+   },
+   "strengths": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "riskTitle": "Chronic lungs Disease Risk Assessment",
+   "risks": [
+    {
+     "name": "Mentzer",
+     "reference": "12.3 - 15.5 secs",
+     "value": 16.7,
+     "level": "moderate"
+    },
+    {
+     "name": "HCV AntiBody",
+     "reference": "< 0.389",
+     "value": 56.6,
+     "level": "low"
+    },
+    {
+     "name": "Apolipoprotine A1",
+     "reference": "12.3 - 15.5 secs",
+     "value": 14.9,
+     "level": "high"
+    },
+    {
+     "name": "Prothorombine Time",
+     "reference": "12.3 - 15.5 secs",
+     "value": 6.2,
+     "level": "moderate"
+    },
+    {
+     "name": "HCV AntiBody",
+     "reference": "< 0.389",
+     "value": 26.0,
+     "level": "low"
+    },
+    {
+     "name": "Immunoglobulim E2",
+     "reference": "< 152.9 KU/L",
+     "value": 69.0,
+     "level": "high"
+    }
+   ],
+   "trend": null,
+   "heroScale": 0.94
+  },
+  {
+   "organ": "kidneys",
+   "overviewTitle": "Kidney Conditions Overview",
+   "heroImage": "assets/images/organs/kidneys.png",
+   "mood": "healthy",
+   "markers": [
+    {
+     "id": "k1",
+     "message": "Filtration rate back in the healthy band.",
+     "tone": "positive",
+     "anchorX": 0.64,
+     "anchorY": 0.26,
+     "actionLabel": "View in Details"
+    },
+    {
+     "id": "k2",
+     "message": "Hydration levels look steady this month.",
+     "tone": "positive",
+     "anchorX": 0.35,
+     "anchorY": 0.52,
+     "actionLabel": null
+    }
+   ],
+   "score": {
+    "title": "Kidney Condition",
+    "percent": 76,
+    "threshold": 40,
+    "ticks": [
+     0,
+     20,
+     60,
+     80
+    ]
+   },
+   "recommendation": {
+    "headline": "Kidney Health Recommendation :",
+    "numbered": false,
+    "bullets": [
+     "Drinking enough water through the day keeps the filtration load light.",
+     "Keeping salt and processed food low helps blood pressure and the kidneys together.",
+     "Getting creatinine and eGFR checked every six months.",
+     "Avoiding painkillers taken without a prescription, they are hard on the kidneys."
+    ]
+   },
+   "strengths": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "riskTitle": "Chronic Kidney Disease Risk Assessment",
+   "risks": [
+    {
+     "name": "Mentzer",
+     "reference": "12.3 - 15.5 secs",
+     "value": 16.7,
+     "level": "moderate"
+    },
+    {
+     "name": "HCV AntiBody",
+     "reference": "< 0.389",
+     "value": 56.6,
+     "level": "low"
+    },
+    {
+     "name": "Apolipoprotine A1",
+     "reference": "12.3 - 15.5 secs",
+     "value": 14.9,
+     "level": "high"
+    },
+    {
+     "name": "Prothorombine Time",
+     "reference": "12.3 - 15.5 secs",
+     "value": 6.2,
+     "level": "moderate"
+    },
+    {
+     "name": "HCV AntiBody",
+     "reference": "< 0.389",
+     "value": 26.0,
+     "level": "low"
+    }
+   ],
+   "trend": null,
+   "heroScale": 0.94
+  },
+  {
+   "organ": "brain",
+   "overviewTitle": "Health Conditions Overview",
+   "heroImage": "assets/images/organs/brain.png",
+   "mood": "healthy",
+   "markers": [
+    {
+     "id": "b1",
+     "message": "Recovery slight pain in the left side neck.",
+     "tone": "positive",
+     "anchorX": 0.62,
+     "anchorY": 0.18,
+     "actionLabel": "View in Details"
+    },
+    {
+     "id": "b2",
+     "message": "Chronics Lungs Problem",
+     "tone": "negative",
+     "anchorX": 0.33,
+     "anchorY": 0.32,
+     "actionLabel": null
+    },
+    {
+     "id": "b3",
+     "message": "Knee Problems",
+     "tone": "negative",
+     "anchorX": 0.34,
+     "anchorY": 0.66,
+     "actionLabel": null
+    }
+   ],
+   "score": {
+    "title": "Immune system strength",
+    "percent": 30,
+    "threshold": 40,
+    "ticks": [
+     0,
+     20,
+     60,
+     80
+    ]
+   },
+   "recommendation": {
+    "headline": "Immune System Recommendation:",
+    "numbered": false,
+    "bullets": [
+     "Maintaining a strong immune system is essential for overall health and protection against illness.",
+     "Eating a balanced diet rich in fruits, vegetables, and proteins.",
+     "Staying hydrated and getting enough sleep (7-8 hours).",
+     "Regular exercise to boost immunity and reduce stress."
+    ]
+   },
+   "strengths": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    },
+    {
+     "value": "0.05",
+     "label": "HCV Antibody"
+    }
+   ],
+   "riskTitle": "Chronic Neuro Risk Assessment",
+   "risks": [
+    {
+     "name": "Mentzer",
+     "reference": "12.3 - 15.5 secs",
+     "value": 16.7,
+     "level": "moderate"
+    },
+    {
+     "name": "HCV AntiBody",
+     "reference": "< 0.389",
+     "value": 56.6,
+     "level": "low"
+    },
+    {
+     "name": "Apolipoprotine A1",
+     "reference": "12.3 - 15.5 secs",
+     "value": 14.9,
+     "level": "high"
+    },
+    {
+     "name": "Prothorombine Time",
+     "reference": "12.3 - 15.5 secs",
+     "value": 6.2,
+     "level": "moderate"
+    },
+    {
+     "name": "HCV AntiBody",
+     "reference": "< 0.389",
+     "value": 26.0,
+     "level": "low"
+    },
+    {
+     "name": "Immunoglobulim E2",
+     "reference": "< 152.9 KU/L",
+     "value": 69.0,
+     "level": "high"
+    }
+   ],
+   "trend": {
+    "id": "dopamine",
+    "title": "Dopamine Levels During Physical Activity",
+    "axisLabel": "Meditation Stats",
+    "minY": 50,
+    "maxY": 100,
+    "points": [
+     {
+      "x": 0,
+      "y": 76.6
+     },
+     {
+      "x": 5,
+      "y": 83.5
+     },
+     {
+      "x": 10,
+      "y": 94.3
+     },
+     {
+      "x": 15,
+      "y": 93.7
+     },
+     {
+      "x": 20,
+      "y": 97.9
+     },
+     {
+      "x": 25,
+      "y": 93.2
+     },
+     {
+      "x": 30,
+      "y": 84.1
+     },
+     {
+      "x": 35,
+      "y": 78.9
+     },
+     {
+      "x": 40,
+      "y": 65.4
+     },
+     {
+      "x": 45,
+      "y": 59.6
+     },
+     {
+      "x": 50,
+      "y": 52
+     },
+     {
+      "x": 55,
+      "y": 52
+     },
+     {
+      "x": 60,
+      "y": 52
+     },
+     {
+      "x": 65,
+      "y": 56.3
+     },
+     {
+      "x": 70,
+      "y": 57.3
+     },
+     {
+      "x": 75,
+      "y": 66.3
+     },
+     {
+      "x": 80,
+      "y": 77.9
+     },
+     {
+      "x": 85,
+      "y": 87.4
+     },
+     {
+      "x": 90,
+      "y": 88.8
+     },
+     {
+      "x": 95,
+      "y": 88.0
+     },
+     {
+      "x": 100,
+      "y": 89.7
+     },
+     {
+      "x": 105,
+      "y": 75.9
+     },
+     {
+      "x": 110,
+      "y": 73.7
+     },
+     {
+      "x": 115,
+      "y": 59.4
+     },
+     {
+      "x": 120,
+      "y": 52
+     }
+    ]
+   },
+   "heroScale": 0.86
+  }
+ ]
 }

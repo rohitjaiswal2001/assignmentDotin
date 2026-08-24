@@ -22,8 +22,15 @@ class BiomarkerCubit extends Cubit<BiomarkerState> {
           errorMessage: failure.message,
         ),
       ),
+      // Every row starts open, that is how the frame shows them.
       (detail) => emit(
-        state.copyWith(status: BiomarkerStatus.ready, detail: detail),
+        state.copyWith(
+          status: BiomarkerStatus.ready,
+          detail: detail,
+          openImpacts: {
+            for (var i = 0; i < detail.impacts.length; i++) i,
+          },
+        ),
       ),
     );
   }

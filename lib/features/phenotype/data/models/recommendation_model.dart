@@ -11,9 +11,9 @@ class RecommendationModel extends Recommendation {
     return RecommendationModel(
       headline: json['headline'] as String,
       numbered: json['numbered'] as bool? ?? true,
-      bullets: (json['bullets'] as List<dynamic>)
-          .cast<String>()
-          .toList(growable: false),
+      bullets: (json['bullets'] as List<dynamic>).cast<String>().toList(
+        growable: false,
+      ),
     );
   }
 }

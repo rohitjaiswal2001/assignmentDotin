@@ -10,8 +10,9 @@ import '../../../../core/theme/organ_palette.dart';
 import '../../../../core/widgets/ambient_backdrop.dart';
 import '../../../phenotype/presentation/pages/phenotype_page.dart';
 
-/// Short branded intro. The heart scales up while a ring sweeps around it, then
-/// it hands the same image over to the phenotype screen through a Hero.
+/// Short branded intro. The figure scales up while a ring sweeps around it,
+/// then hands the same image over to the overview screen through a Hero, so the
+/// app opens on the artwork it just showed you.
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -61,7 +62,7 @@ class _SplashPageState extends State<SplashPage>
         // Nobody wants to sit through a splash twice, let them skip it.
         onTap: _goHome,
         child: AmbientBackdrop(
-          palette: OrganPalette.heart,
+          palette: OrganPalette.healthy,
           glowAlignment: Alignment.center,
           child: Center(
             child: AnimatedBuilder(
@@ -85,8 +86,8 @@ class _SplashPageState extends State<SplashPage>
                             child: Hero(
                               tag: kHeroOrgan,
                               child: Image.asset(
-                                AppAssets.heart,
-                                width: 120,
+                                AppAssets.body,
+                                height: 150,
                                 filterQuality: FilterQuality.high,
                               ),
                             ),
@@ -101,9 +102,9 @@ class _SplashPageState extends State<SplashPage>
                         children: [
                           Text(
                             'HEALTH DATA HUB',
-                            style: AppTextStyles.screenTitle.copyWith(
-                              fontSize: 18,
-                              letterSpacing: 3,
+                            style: AppTextStyles.sectionTitle.copyWith(
+                              fontSize: 14,
+                              letterSpacing: 1.5,
                             ),
                           ),
                           const SizedBox(height: 6),

@@ -71,7 +71,10 @@ class _Bullet extends StatelessWidget {
       curve: Curves.easeOut,
       builder: (context, t, child) => Opacity(
         opacity: t,
-        child: Transform.translate(offset: Offset(10 * (1 - t), 0), child: child),
+        child: Transform.translate(
+          offset: Offset(10 * (1 - t), 0),
+          child: child,
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.only(bottom: 11),

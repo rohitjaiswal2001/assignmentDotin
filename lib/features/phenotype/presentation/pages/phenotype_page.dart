@@ -11,12 +11,16 @@ import '../../../../core/widgets/ambient_backdrop.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../core/widgets/reveal.dart';
 import '../../../../core/widgets/section_heading.dart';
+import '../../domain/entities/condition_score.dart';
+import '../../domain/entities/organ.dart';
 import '../../domain/entities/organ_report.dart';
 import '../../domain/usecases/get_metric_groups.dart';
 import '../../domain/usecases/get_organ_report.dart';
 import '../cubit/phenotype_cubit.dart';
 import '../widgets/avatar_button.dart';
+import '../widgets/about_panel.dart';
 import '../widgets/genotype_summary.dart';
+import '../widgets/horizon_arc.dart';
 import '../widgets/marker_chip_grid.dart';
 import '../widgets/mode_switch.dart';
 import '../widgets/organ_metrics_drawer.dart';
@@ -78,6 +82,19 @@ class _PhenotypeViewState extends State<_PhenotypeView> {
     super.dispose();
   }
 
+  /// Organ screens fall back to the body overview instead of leaving the app.
+  void _goBack(
+    BuildContext context,
+    PhenotypeCubit cubit,
+    PhenotypeState state,
+  ) {
+    if (!(state.report?.isOverview ?? true)) {
+      cubit.selectOrgan(OrganKind.body);
+      return;
+    }
+    Navigator.of(context).maybePop();
+  }
+
   static OrganPalette _paletteFor(ReportMood? mood) => switch (mood) {
     ReportMood.critical => OrganPalette.heart,
     ReportMood.healthy => OrganPalette.healthy,
@@ -123,8 +140,17 @@ class _PhenotypeViewState extends State<_PhenotypeView> {
                 children: [
                   AppTopBar(
                     title: 'Phenotype',
+                    showBack: !(state.report?.isOverview ?? true),
+                    onBack: () => _goBack(context, cubit, state),
                     trailing: AvatarButton(
-                      onTap: () => _scaffold.currentState?.openEndDrawer(),
+                      // On the body overview the figure opens the metrics
+                      // drawer; anywhere else it takes you back to the body.
+                      semanticLabel: state.report?.isOverview ?? false
+                          ? 'Open organ metrics'
+                          : 'Health conditions overview',
+                      onTap: () => state.report?.isOverview ?? false
+                          ? _scaffold.currentState?.openEndDrawer()
+                          : cubit.selectOrgan(OrganKind.body),
                     ),
                   ),
                   Expanded(
@@ -171,17 +197,24 @@ class _ReportScroll extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final report = state.report!;
+    final overview = report.isOverview;
     final isPhenotype = state.mode == ViewMode.phenotype;
     final sections = <Widget>[
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 60),
-        child: ModeSwitch(mode: state.mode, onChanged: onModeChanged),
-      ),
-      const SizedBox(height: 22),
+      // The toggle only exists on the whole-body overview in the design.
+      if (overview) ...[
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 42),
+          child: ModeSwitch(mode: state.mode, onChanged: onModeChanged),
+        ),
+        const SizedBox(height: 26),
+      ] else
+        const SizedBox(height: 10),
+
       SectionHeading(
         isPhenotype ? report.overviewTitle : 'Genotype Overview',
+        strong: overview,
       ),
-      const SizedBox(height: 8),
+      const SizedBox(height: 6),
 
       if (isPhenotype) ...[
         // Parallax: the stage drifts up slower than the rest of the page.
@@ -194,15 +227,11 @@ class _ReportScroll extends StatelessWidget {
               heroScale: report.heroScale,
               markers: report.markers,
               heroTag: kHeroOrgan,
+              tall: overview,
               onMarkerTap: (_) => _openDetail(context),
             ),
           ),
         ),
-        const SizedBox(height: 18),
-        SectionHeading(report.score.title, fontSize: 18),
-        const SizedBox(height: 10),
-        Center(child: RadialConditionGauge(score: report.score)),
-        const SizedBox(height: 26),
       ] else ...[
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -211,16 +240,32 @@ class _ReportScroll extends StatelessWidget {
         const SizedBox(height: 22),
       ],
 
-      if (report.trend != null) ...[
+      if (isPhenotype && report.trend != null) ...[
+        const SizedBox(height: 20),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           child: TrendChart(series: report.trend!),
         ),
+      ],
+
+      if (isPhenotype && report.about != null) ...[
         const SizedBox(height: 24),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: AboutPanel(block: report.about!),
+        ),
+      ],
+
+      if (isPhenotype) ...[
+        const SizedBox(height: 26),
+        SectionHeading(report.score.title),
+        const SizedBox(height: 10),
+        _Dial(score: report.score),
+        const SizedBox(height: 18),
       ],
 
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 13),
         child: RecommendationCard(recommendation: report.recommendation),
       ),
       const SizedBox(height: 26),
@@ -249,11 +294,11 @@ class _ReportScroll extends StatelessWidget {
         const SizedBox(height: 26),
       ],
 
-      SectionHeading(report.riskTitle, fontSize: 17),
+      SectionHeading(report.riskTitle),
       const SizedBox(height: 14),
       for (final item in report.risks)
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+          padding: const EdgeInsets.fromLTRB(13, 0, 13, 12),
           child: RiskRow(item: item, onTap: () => _openDetail(context)),
         ),
       const SizedBox(height: 40),
@@ -279,6 +324,35 @@ class _ReportScroll extends StatelessWidget {
 
   void _openDetail(BuildContext context) {
     Navigator.of(context).pushNamed(AppRoutes.biomarker, arguments: 'mentzer');
+  }
+}
+
+/// Dial plus the horizon curve behind it. The curve peeks out either side of
+/// the dark rim, exactly the way it does in the frame.
+class _Dial extends StatelessWidget {
+  const _Dial({required this.score});
+
+  final ConditionScore score;
+
+  static const double _size = 236;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: _size + 30,
+      child: Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          const Positioned(
+            left: 0,
+            right: 0,
+            top: _size * 0.92,
+            child: HorizonArc(),
+          ),
+          RadialConditionGauge(score: score, size: _size),
+        ],
+      ),
+    );
   }
 }
 

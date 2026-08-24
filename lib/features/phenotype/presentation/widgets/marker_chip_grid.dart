@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/reveal.dart';
-import '../../../../core/widgets/section_heading.dart';
 import '../../domain/entities/marker_chip.dart';
 
 enum ChipKind { strength, weakness }
@@ -21,16 +19,17 @@ class MarkerChipGrid extends StatelessWidget {
   final List<MarkerChip> chips;
   final ChipKind kind;
 
-  Color get _accent =>
-      kind == ChipKind.strength ? AppColors.goodSoft : AppColors.badSoft;
+  Color get _accent => kind == ChipKind.strength
+      ? const Color(0xFF35D26A)
+      : const Color(0xFFF2451D);
 
   Color get _border => kind == ChipKind.strength
-      ? const Color(0xFF2E7D43)
-      : const Color(0xFF7A2B26);
+      ? const Color(0xFF2E9E4E)
+      : const Color(0xFFB6301A);
 
   Color get _fill => kind == ChipKind.strength
-      ? const Color(0xFF0E2416)
-      : const Color(0xFF2A0E0C);
+      ? const Color(0xFF06170D)
+      : const Color(0xFF1A0703);
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +38,7 @@ class MarkerChipGrid extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeading(title, align: TextAlign.left, fontSize: 20),
+        Text(title, style: AppTextStyles.groupLabel),
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
@@ -89,11 +88,18 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(11, 9, 11, 10),
       decoration: BoxDecoration(
         color: fill,
-        borderRadius: BorderRadius.circular(7),
-        border: Border.all(color: border),
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: border, width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: border.withValues(alpha: 0.35),
+            blurRadius: 12,
+            spreadRadius: -5,
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,7 +109,7 @@ class _Chip extends StatelessWidget {
             chip.value,
             style: AppTextStyles.chipValue.copyWith(color: accent),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 3),
           Text(
             chip.label,
             maxLines: 1,
