@@ -19,13 +19,28 @@ import 'package:health_data_hub/features/phenotype/presentation/pages/phenotype_
 import 'package:health_data_hub/features/phenotype/presentation/widgets/avatar_button.dart';
 import 'package:health_data_hub/features/splash/presentation/pages/splash_page.dart';
 
-Future<void> shoot(WidgetTester tester, String name) async {
+Future<void> shoot(WidgetTester tester, String name) =>
+    _capture(tester, 'docs/screenshots/$name.png', 2);
+
+/// Frames for the animated strip in the README. They land in build/ so they
+/// never get committed.
+Future<void> frame(WidgetTester tester, int index) => _capture(
+  tester,
+  'build/frames/${index.toString().padLeft(3, '0')}.png',
+  1,
+);
+
+Future<void> _capture(
+  WidgetTester tester,
+  String path,
+  double pixelRatio,
+) async {
   final root = tester.binding.rootElement!.renderObject!;
   final repaint = _find(root)!;
   await tester.runAsync(() async {
-    final image = await repaint.toImage(pixelRatio: 2);
+    final image = await repaint.toImage(pixelRatio: pixelRatio);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    File('docs/screenshots/$name.png')
+    File(path)
       ..createSync(recursive: true)
       ..writeAsBytesSync(bytes!.buffer.asUint8List());
   });
@@ -135,6 +150,27 @@ void main() {
       }
     }
   }
+
+  // A slow scroll down the heart report, dumped frame by frame so the README
+  // can show the page actually moving.
+  testWidgets('filmstrip', (tester) async {
+    await setup(tester, const PhenotypePage());
+    await tester.tap(find.byType(AvatarButton));
+    await settle(tester);
+    await tester.tap(find.text('Heart'));
+    await settle(tester);
+
+    final scroll = find.byType(CustomScrollView);
+    var index = 0;
+    await frame(tester, index++);
+    for (var step = 0; step < 26; step++) {
+      await tester.drag(scroll, const Offset(0, -120));
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      await frame(tester, index++);
+    }
+  });
 
   testWidgets('splash', (tester) async {
     // Stop short of the auto-navigate timer.
